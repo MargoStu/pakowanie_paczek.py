@@ -1,0 +1,34 @@
+
+max_waga_paczki = 20
+paczki = []
+aktualna_waga = 0
+
+liczba_elementow = int(input("Podaj ilość elementów:"))
+
+for i in range(liczba_elementow):
+    waga = int(input(f"Waga elementu {i + 1}:"))
+
+    if waga < 1 or waga > 10:
+        print("Nieprawidłowa waga - kończe pakowanie")
+        break
+
+    if aktualna_waga + waga > max_waga_paczki:
+        paczki.append(aktualna_waga)
+        aktualna_waga = waga
+
+    else:
+        aktualna_waga += waga
+if aktualna_waga > 0:
+        paczki.append(aktualna_waga)
+
+print ("Podsumowanie:")
+print(f"Wysłano {len(paczki)} paczek")
+print(f"Wysłano {sum(paczki)} kg")
+
+suma_pustych = len(paczki) * max_waga_paczki - sum(paczki)
+print(f"Suma pustych kilogramów:{suma_pustych} kg")
+
+najwiecej_pustych = max(max_waga_paczki - w for w in paczki)
+nr_paczki = [i+1 for i, w in enumerate(paczki) if max_waga_paczki - w == najwiecej_pustych][0]
+
+print(f"Najwięcej pustych kilogramów ma paczka {nr_paczki} {najwiecej_pustych} kg")
